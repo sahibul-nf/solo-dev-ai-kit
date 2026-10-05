@@ -21,7 +21,7 @@ Shell helpers for GitHub Issues + Project board. All scripts load `.workflow-kit
 | `gh-setup-all.sh` | One-shot: labels + project board + status columns |
 | `gh-setup-project.sh` | Create/link project; writes `GH_PROJECT_NUM` to `.workflow-kit.env` |
 | `gh-configure-project.sh` | Board title, Priority/Focus fields, sync from labels |
-| `gh-create-labels.sh` | Standard labels (`bug`, `enhancement`, `priority:*`, `complexity:*`, `ai-blocked`) |
+| `gh-create-labels.sh` | Standard labels (`bug`, `enhancement`, `priority:*`, `complexity:*`, `reasoning:*`, `ai-blocked`) |
 | `gh-ensure-project-status-qa.sh` | Legacy wrapper → `gh-ensure-project-status.sh` |
 
 ## Examples
@@ -31,7 +31,7 @@ Shell helpers for GitHub Issues + Project board. All scripts load `.workflow-kit
 ./scripts/gh-triage-issue.sh \
   --title "[Bug]: Login redirect loop" \
   --body-file /tmp/issue-body.md \
-  --labels "bug,priority:high,complexity:medium"
+  --labels "bug,priority:high,complexity:medium,reasoning:medium"
 
 # Board status
 ./scripts/gh-set-issue-status.sh 12 ready-for-ai   # human authorization

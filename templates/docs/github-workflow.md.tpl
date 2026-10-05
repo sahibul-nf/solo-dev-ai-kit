@@ -19,8 +19,9 @@ Solo dev + AI: **Issues**, **Projects**, and agent rules stay in sync.
 ## Issues
 
 - **One issue = one shippable outcome** with acceptance criteria.
-- Labels: `bug`, `enhancement`, `priority:*`, optional `complexity:*`, `ai-blocked`, `ai-needs-human`, `client-facing`.
+- Labels: `bug`, `enhancement`, `priority:*`, **`reasoning:*`** (exactly one), optional `complexity:*`, `ai-blocked`, `ai-needs-human`, `client-facing`.
 - **Labels are metadata** — they do **not** authorize AI execution. **Project Status** does.
+- **`reasoning:*` ≠ board Priority.** Priority (High/Medium/Low) is urgency on the project. `reasoning:low|medium|high|xhigh` is the LLM effort tier for whoever implements the issue (AI or human choosing a model).
 - Templates: `.github/ISSUE_TEMPLATE/`
 - Body template for AI: `docs/issue-body.example.md`
 - Link PRs: `Fixes #NNN`

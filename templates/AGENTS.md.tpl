@@ -52,7 +52,7 @@ Classify every user message before acting:
 |---------|------|
 | **GitHub Issue** | Unit of work + acceptance criteria |
 | **Project Status** | Workflow state and **authorization** for autonomous execution |
-| **Labels** | Metadata (`bug`, `priority:*`, `complexity:*`, `ai-blocked`) — not execution triggers |
+| **Labels** | Metadata (`bug`, `priority:*`, `complexity:*`, `reasoning:*`, `ai-blocked`) — not execution triggers |
 | **Coding agent** | Implements one issue; follows this file |
 | **Orchestrator** | Optional control plane — polls board, assigns agent runs |
 | **Pull Request** | Reviewable implementation artifact |
@@ -89,7 +89,7 @@ Script keys (preferred column → fallback): `backlog` → Backlog\|Todo · `rea
 4. New issue via `./scripts/gh-triage-issue.sh`:
    - Title: `[Bug]:` / `[Feature]:`
    - Body: follow `docs/issue-body.example.md` — must include `## Acceptance criteria` with `- [ ]` lines
-   - Labels: `bug` / `enhancement`; `priority:high|medium|low`; optional `complexity:*`, `client-facing`
+   - Labels: `bug` / `enhancement`; `priority:high|medium|low`; **exactly one** `reasoning:low|medium|high|xhigh`; optional `complexity:*`, `client-facing`
 5. Board: script adds to project; `./scripts/gh-set-issue-status.sh N backlog` if needed. **Never** set **Ready for AI** in triage.
 6. Reply with issue URL; **stop**.
 
@@ -133,7 +133,11 @@ When blocked, state: (1) what is ambiguous/risky, (2) decision required, (3) opt
 
 - **One issue per execution** — no draining the backlog autonomously
 - **No continuous autonomous loops** without human or orchestrator scheduling the next run
-- **Smallest capable model**; escalate only when stuck
+- **Smallest capable model**; escalate only when stuck. Issue label `reasoning:*` is the suggested tier (metadata — not a board field, not authorization):
+  - `reasoning:low` — copy, typo, obvious one-file fix
+  - `reasoning:medium` — typical bug/feature with clear AC (default if unsure)
+  - `reasoning:high` — multi-file design, unclear edge cases, cross-cutting behavior
+  - `reasoning:xhigh` — architecture, auth, payments, migrations, or high ambiguity — prefer strongest model and human checkpoints
 - **Retry cap** — `VERIFY_MAX_ROUNDS` (override per task in chat only)
 - **Stop when unclear** — move to Human Review or comment; do not speculate on high-risk decisions
 - **Human review before merge** — PR is for review, not auto-merge

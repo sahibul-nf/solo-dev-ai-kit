@@ -18,6 +18,13 @@ App projects also get a separate `CHANGELOG.md` (from the kit template) for **yo
 
 ### Fixed
 
+## [13] — 2026-10-05
+
+### Added
+
+- Issue labels `reasoning:low`, `reasoning:medium`, `reasoning:high`, `reasoning:xhigh` — suggested LLM reasoning tier (metadata). Distinct from board **Priority** (High/Medium/Low urgency).
+- Triage sets exactly one `reasoning:*` label (default `reasoning:medium`).
+
 ## [12] — 2026-09-17
 
 ### Added

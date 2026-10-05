@@ -293,7 +293,7 @@ copy_file() {
   cp "$src" "$dst"
 }
 
-KIT_MANIFEST_VERSION=12
+KIT_MANIFEST_VERSION=13
 declare -a KIT_MANIFEST_PATHS=()
 
 register_kit_manifest_only() {
@@ -563,7 +563,7 @@ if $DRY_RUN; then
   echo "  [dry-run] would write .workflow-kit/installed"
 else
 {
-  echo "kit_version=12"
+  echo "kit_version=13"
   echo "tools=$TOOLS"
   echo "app_stack=$APP_STACK"
   echo "single_branch=$SINGLE_BRANCH"

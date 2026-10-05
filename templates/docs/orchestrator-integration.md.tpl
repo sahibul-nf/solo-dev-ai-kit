@@ -10,7 +10,7 @@ Optional guide for external AI execution systems (Paperclip, custom workers, CI 
 |-------|------|
 | GitHub Issue | Unit of work + acceptance criteria |
 | Project **Status** | Workflow state + **authorization** for autonomous runs |
-| Labels | Metadata only (`complexity:*`, `ai-blocked`) — **not** execution triggers |
+| Labels | Metadata only (`complexity:*`, `reasoning:*`, `ai-blocked`) — **not** execution triggers |
 | Coding agent | Cursor, Codex, Claude, Gemini, OpenCode, etc. — reads `AGENTS.md` |
 | Orchestrator | Polls board, assigns one issue per run |
 | Pull Request | Reviewable output — human merges |
