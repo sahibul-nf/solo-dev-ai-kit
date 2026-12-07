@@ -1,20 +1,14 @@
-## Verified — #NNN
+## Verified — #N
 
-**Human QA:** confirmed on [staging / local / device].
+Human QA confirmed on: local / staging / device.
 
-### Acceptance criteria
+| Acceptance criterion | Result | Evidence |
+|----------------------|--------|----------|
+| … | Pass / Fail | `npm test …` · browser flow · `flutter test …` |
+| … | Pass | … |
 
-| AC | Result | Evidence |
-|----|--------|----------|
-| - [ ] … | Pass / Fail | e.g. `npm test auth.test.ts`, browser flow, `flutter test …` |
-| - [ ] … | Pass | … |
+**Notes**
 
-### Notes
-
-- PR: #… (or commit `abc1234`)
-- Agent self-verify: N round(s); scope = AC only
-- Anything not verified: …
-
----
-
-*Template: `docs/close-comment.example.md` — copy to `/tmp/close-NNN.md` for `gh-close-verified-issue.sh`.*
+- PR: #… (or commit `abc123`)
+- Self-verify: N round(s), AC scope only
+- Not verified: …

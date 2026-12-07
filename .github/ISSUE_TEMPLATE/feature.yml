@@ -21,7 +21,7 @@ body:
     attributes:
       value: |
         ## Acceptance criteria
-        Use unchecked checklist items (`- [ ]`). AI close-out checks these boxes.
+        Use unchecked checklist items (`- [ ]`). AI verifies every criterion before QA.
   - type: textarea
     id: acceptance
     attributes:

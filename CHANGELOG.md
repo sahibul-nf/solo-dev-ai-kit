@@ -18,6 +18,30 @@ App projects also get a separate `CHANGELOG.md` (from the kit template) for **yo
 
 ### Fixed
 
+## [14] — 2026-12-07
+
+**Markdown-first rewrite.** The kit now ships rules and docs only; workflow scripts were removed because GitHub Projects already syncs the board natively and AI agents only need `AGENTS.md` + rules.
+
+### Removed
+
+- All `scripts/gh-*.sh` (triage, status, close, setup, labels, UI check).
+- Board automation scripts: `gh-setup-project.sh`, `gh-configure-project.sh`, `gh-ensure-project-status*.sh`, `gh-set-issue-status.sh`.
+- Managed-file marker system: `kit-managed.py`, `verify-kit-managed.sh`, `merge-agents-md.py`, `extract-agents-project-specific.py`.
+- Six-column Status model and `Priority`/`Focus` board fields with label sync. Board columns are now `Backlog → Ready → In Progress → Review → Done`, maintained by human + GitHub Projects workflows.
+- `reasoning:*`, `complexity:*`, `ai-needs-human`, `client-facing` labels and `--client-reports` / `--extra-labels` / `--run-github-setup` / `--project-title` / `--verify-max-rounds` flags.
+- Cursor slash commands (`.cursor/commands/*`) and duplicated `code-principles` files — routing lives in one rule + `AGENTS.md`.
+- Docs: `github-workflow.md`, `agent-platforms.md`, `orchestrator-integration.md`, `updating-workflow-kit.md`, `uninstalling-workflow-kit.md`, `update-prompt*.md`, `uninstall-prompt*.md`, `scripts/README.md`.
+- Root prompts: `MASTER_PROMPT.md`, `UPDATE_PROMPT*.md`, `UNINSTALL_PROMPT*.md` (update/uninstall now live in `docs/kit.md`).
+
+### Changed
+
+- `AGENTS.md` is fully kit-owned and refreshed on update. Project rules live in `docs/project-guidelines.md`, which is never overwritten — this replaces the AGENTS.md merge/extract parsers.
+- Uninstall uses `path<TAB>sha256` in `.workflow-kit/manifest`; modified files are kept without marker files.
+- Install target markdown per project dropped from ~1,300 lines to ~350.
+- Default `--tools` is now `cursor` (previously all five platforms).
+- Bootstrap no longer calls GitHub; it is a local file renderer.
+- One-time migration: old `AGENTS.md` project-specific block is moved to `docs/project-guidelines.md`.
+
 ## [13] — 2026-10-05
 
 ### Added

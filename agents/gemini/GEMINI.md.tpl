@@ -1,7 +1,5 @@
 # Gemini CLI — project context
 
-Gemini CLI loads `GEMINI.md` and (by default) `AGENTS.md` as context files.
+**Canonical instructions:** follow [`AGENTS.md`](./AGENTS.md) in this repository. Do not duplicate rules here.
 
-**Canonical instructions:** follow [`AGENTS.md`](./AGENTS.md) in this repository.
-
-Do not duplicate workflow rules here.
+App-specific rules live in `docs/project-guidelines.md`.

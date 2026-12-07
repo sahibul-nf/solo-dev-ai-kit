@@ -1,64 +1,56 @@
-# Prompt install — tempel ke AI agent
+# Prompt instalasi — paste ke AI agent Anda
 
-Buka **project app** kamu di Cursor (Agent mode). Tempel blok di bawah. **Kamu tidak perlu jalankan terminal sendiri** — agent yang menjalankan.
+Buka **project app** di Cursor/Claude Agent mode, lalu paste blok di bawah. **Anda tidak perlu menjalankan terminal** — agent yang menjalankannya.
 
-Sesuaikan `[bracket]` sekali, lalu kirim.
+Sesuaikan bagian `[kurung siku]`, lalu kirim.
 
 ---
 
-Install **solo-dev-ai-kit** ke project ini. Saya tidak menjalankan perintah terminal sendiri — kamu yang jalankan semuanya.
+Install **solo-dev-ai-kit** ke project ini. Saya tidak menjalankan terminal — Anda jalankan semuanya.
 
 ## Sumber kit
 
-- Clone jika belum ada: `https://github.com/sahibul-nf/solo-dev-ai-kit` → pakai `~/solo-dev-ai-kit` atau `/tmp/solo-dev-ai-kit`
-- Atau path yang sudah ada: `[path/to/solo-dev-ai-kit]`
+- Clone jika belum ada: `https://github.com/sahibul-nf/solo-dev-ai-kit` → `~/solo-dev-ai-kit`
+- Atau pakai path yang sudah ada: `[path/to/solo-dev-ai-kit]`
 
 ## Project ini
 
 | Setting | Nilai |
-|---------|--------|
-| **Target** | workspace saat ini (app — **jangan** ubah repo kit) |
-| **GitHub repo** | `[owner/repo]` atau auto-detect dari `git remote` |
-| **Stack** | `[Next.js / Flutter / …]` → `--app-stack web|mobile|both` (auto: `pubspec.yaml` → mobile) |
-| **AI tools** | `[cursor,antigravity]` (disarankan) |
-| **Perintah tes CI** | `[npm test / flutter test / pytest]` |
-| **Branch** | auto-detect (`dev`→`main` jika `dev` ada; else single branch). Atau `--main-only` |
-| **Setup GitHub** | `[ya / tidak]` — label, project board, kolom QA |
-| **Max putaran verify** | `[default 3]` — `--verify-max-rounds N`; override per task di chat (*max 2 putaran untuk #12*) |
-| **Client reports** | `[ya / tidak]` — label `client-facing` |
+|---------|-------|
+| **Target** | workspace saat ini (app — jangan ubah repo kit) |
+| **Repo GitHub** | `[owner/repo]` atau deteksi otomatis dari `git remote` |
+| **Tool AI** | `[cursor,antigravity]` atau `cursor` saja |
+| **Perintah tes** | `[npm test / flutter test / pytest]` |
+| **Stack** | `[web / mobile / both]` (otomatis: `pubspec.yaml` → mobile) |
+| **Branch** | deteksi otomatis, atau `--main-only` |
 
-## Yang harus kamu lakukan
+## Yang harus Anda lakukan
 
-1. **Prasyarat** — cek `gh` dan `jq`; kalau kurang, beri tahu saya apa yang perlu di-install. Kalau scope `gh` kurang: `gh auth refresh -h github.com -s repo,project,read:project`.
-2. **Bootstrap** — jalankan `bootstrap.sh` dari kit. Contoh:
+1. Cek prasyarat: `bash`, `git`, `python3`. Laporkan jika ada yang kurang.
+2. Jalankan bootstrap dari kit:
 
    ```bash
    /path/to/solo-dev-ai-kit/bootstrap.sh \
      --target . \
      --repo OWNER/REPO \
      --tools cursor,antigravity \
-     --ci-test "npm test" \
-     --run-github-setup
+     --ci-test "npm test"
    ```
 
-3. **Jangan timpa** `AGENTS.md` atau `docs/how-to-run.md` custom saya kecuali saya minta `--force`.
-4. **Isi** `docs/how-to-run.md` — ganti semua `TBD`; hapus section web/mobile jika tidak dipakai.
-5. **Laporkan** output `./scripts/gh-check-ui-tools.sh` (cek saja — jangan install Playwright atau MobAI).
-6. **Ringkas** file ter-install, URL board, dan arahkan ke `docs/troubleshooting.md` + `scripts/README.md`.
-7. **Smoke test** — triage saja (tanpa code): *"Login redirect loop after token refresh"*. Harapan: issue + acceptance criteria + *mau kerjakan # berapa dulu?*
+3. **Isi** `docs/how-to-run.md` — ganti semua `TBD`; hapus bagian web atau mobile jika tidak relevan.
+4. **Isi** `docs/project-guidelines.md` dengan arsitektur, konvensi, dan area yang tidak boleh disentuh (tanya saya jika ragu).
+5. **Smoke test triage** — *"Login redirect loop after token refresh"*: ajukan judul dan body issue (dengan `## Acceptance criteria`). **Jangan buat issue-nya.** Tunjukkan ke saya lalu berhenti.
+6. Ringkas: file yang terpasang, tool yang di-skip, dan tunjuk `docs/kit.md` + `docs/troubleshooting.md`.
 
-Jangan implement fitur app. Berhenti setelah install + ringkasan smoke test.
+Jangan implementasi fitur app. Jangan buat GitHub issue, project, atau label saat instalasi.
 
 ---
 
-## Singkat (kit sudah di disk)
+## Versi singkat
 
 ```text
-Install solo-dev-ai-kit ke project ini. Jalankan bootstrap.sh dari [path/to/solo-dev-ai-kit] dengan --tools cursor,antigravity --run-github-setup. Isi docs/how-to-run.md. Jangan coding fitur app.
-```
-
-## Singkat (clone dari GitHub)
-
-```text
-Clone https://github.com/sahibul-nf/solo-dev-ai-kit, bootstrap ke project ini (--tools cursor,antigravity --run-github-setup), isi docs/how-to-run.md, smoke test triage saja. Saya tidak jalankan terminal — kamu yang jalankan.
+Install solo-dev-ai-kit dari [path/to/solo-dev-ai-kit] ke project ini dengan
+--tools cursor,antigravity --ci-test "[cmd]". Isi docs/how-to-run.md dan
+docs/project-guidelines.md. Ajukan body triage issue tapi jangan buat issue-nya.
+Tanpa coding fitur.
 ```

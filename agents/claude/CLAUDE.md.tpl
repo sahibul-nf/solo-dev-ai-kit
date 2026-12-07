@@ -1,7 +1,7 @@
 # Claude Code — project memory
 
-Claude Code loads this file automatically at session start.
+Claude Code loads this file automatically.
 
-**Canonical instructions:** read and follow [`AGENTS.md`](./AGENTS.md) in this repository.
+**Canonical instructions:** read and follow [`AGENTS.md`](./AGENTS.md) in this repository. Do not duplicate rules here.
 
-Do not duplicate workflow rules here. `AGENTS.md` contains issue triage (Phase 1–3), Git branch flow, changelog policy, and project constants.
+App-specific rules live in `docs/project-guidelines.md` (never overwritten by kit updates).

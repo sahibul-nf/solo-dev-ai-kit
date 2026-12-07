@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         Describe what you **see** today — not which commit caused it.
-        The acceptance criteria section below is required for AI close-out.
+        The acceptance criteria section below is required for AI verification.
   - type: textarea
     id: current-behavior
     attributes:
@@ -33,7 +33,7 @@ body:
     attributes:
       value: |
         ## Acceptance criteria
-        Use unchecked checklist items (`- [ ]`). AI close-out checks these boxes.
+        Use unchecked checklist items (`- [ ]`). AI verifies every criterion before QA.
   - type: textarea
     id: acceptance
     attributes:
