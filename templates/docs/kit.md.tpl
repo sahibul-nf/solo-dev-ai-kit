@@ -38,6 +38,7 @@ Settings in `.workflow-kit.env` (repo, branches, tools, stack, CI command) are m
 | `AGENTS.md` | `docs/project-guidelines.md` |
 | `.cursor/rules/`, `.agents/rules/`, `CLAUDE.md`, `GEMINI.md`, `.gemini/` | `docs/how-to-run.md` (unless `--force`) |
 | `docs/kit.md`, `docs/troubleshooting.md`, `docs/issue-body.example.md`, `docs/close-comment.example.md` | Your app source code |
+| `docs/skills/` (read on demand) | |
 | `.github/ISSUE_TEMPLATE/` | |
 
 Put app-specific rules in `docs/project-guidelines.md` — `AGENTS.md` reads it and kit updates leave it alone.

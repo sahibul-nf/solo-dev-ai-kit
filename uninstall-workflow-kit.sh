@@ -113,7 +113,7 @@ while IFS=$'\t' read -r rel expected; do
   removed=$((removed + 1))
 done <"$MANIFEST"
 
-for dir in scripts .cursor/rules .cursor/commands .agents/rules .gemini .github/ISSUE_TEMPLATE; do
+for dir in scripts .cursor/rules .cursor/commands .agents/rules .gemini .github/ISSUE_TEMPLATE docs/skills; do
   [[ -d "$TARGET/$dir" ]] || continue
   if [[ -z "$(ls -A "$TARGET/$dir" 2>/dev/null)" ]]; then
     $DRY_RUN || rmdir "$TARGET/$dir"

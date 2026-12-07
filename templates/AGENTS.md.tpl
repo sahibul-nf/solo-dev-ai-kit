@@ -43,6 +43,20 @@ Columns: **Backlog → Ready → In Progress → Review → Done** (rename GitHu
 - Labels are metadata only (`bug`, `enhancement`, `priority:*`). A label never authorizes work.
 - Chat authorization (`Implement #N`) is enough for an interactive session; the **Ready** column is for work picked up without you in the chat.
 
+## Engineering standards (non-negotiable)
+
+Read `docs/skills/engineering-standards.md` before implementing. It defines the definition of done, design gate, structure rules, budgets, testability, and the self-review checklist.
+
+In short:
+
+- **Design first** for >1 file or new behavior: responsibilities, interface, failure modes, test plan.
+- **Respect the layer contract** in `docs/project-guidelines.md`. Missing contract → propose one, do not invent.
+- **Business logic in services/domain** — never in UI, route handlers, or SQL strings. Inject dependencies; no global mutable state.
+- **Budgets**: function ~40 lines, nesting ≤3, ≤4 parameters, complexity ≤10, file ~300 lines. Split before exceeding.
+- **Tests required** for changed behavior and error paths; every bug fix gets a regression test.
+- **Ask before**: new dependency, public API change, migration/destructive operation, cross-module refactor, or a diff >400 lines / >8 files.
+- **Before PR**: self-review checklist, lint/typecheck, and tests must pass.
+
 ## Phase 1 — Triage (no coding)
 
 1. Investigate the codebase (read-only).
@@ -68,12 +82,14 @@ Columns: **Backlog → Ready → In Progress → Review → Done** (rename GitHu
 ## Phase 2 — Implement
 
 1. Read the issue and its acceptance criteria. If the work is high-risk or ambiguous (see boundaries), comment on the issue and stop — do not guess.
-2. Plan before coding if it touches >1 file or adds user-facing behavior: files, risks, tests.
+2. **Design first** — read `docs/skills/engineering-standards.md`. For >1 file or new behavior, write a short note: responsibilities, interface, failure modes, test plan. If the layer contract is missing in `docs/project-guidelines.md`, propose it and wait.
 3. Branch: `feat/#N-slug` or `fix/#N-slug` (or a worktree if the user asks). Smallest correct change; no unrelated refactors.
-4. Implement. Update `CHANGELOG.md` (`## [Unreleased]`) if the change is user-facing.
-5. **Self-verify** — see below. Required before saying *siap QA*.
-6. Open a PR with `Fixes #N` in the body. Commit/push only when the user asks. **Do not merge.**
-7. Report: what changed, evidence per AC, PR link.
+4. Implement within the structure and budgets. Update `CHANGELOG.md` (`## [Unreleased]`) if the change is user-facing.
+5. **Tests** — add or update tests for the changed behavior and its error paths. A bug fix ships with a regression test.
+6. **Self-review** — run the checklist in the engineering standards, then lint/typecheck from `docs/how-to-run.md`.
+7. **Self-verify** — see below. Required before saying *siap QA*.
+8. Open a PR with `Fixes #N` in the body. Commit/push only when the user asks. **Do not merge.**
+9. Report: what changed, evidence per AC, PR link.
 
 Move the card to **In Progress** / **Review** yourself only if asked; otherwise the human and GitHub workflows handle the board.
 
@@ -103,12 +119,20 @@ Triggers: user confirms *works* / *ok* / *sudah work* for `#N`.
 
 ## Self-verify
 
+A task is done only when **all** of these hold:
+
+- Tests cover the changed behavior and its error paths; a bug fix has a regression test.
+- Lint and typecheck pass with no new warnings.
+- The self-review checklist in `docs/skills/engineering-standards.md` passed.
+- The diff is minimal and matches the layer contract.
+- There is evidence for every acceptance criterion.
+
 Verify **only the issue's acceptance criteria** — one evidence item per `- [ ]` line. State the scope first: *Scope: AC #N only.*
 
 - **Prefer automated tests** (`{{CI_TEST_COMMAND}}` or a focused subset). Screenshots alone are not evidence.
 - **Web UI:** start the app from `docs/how-to-run.md`, run the minimal flow that proves the AC. Open the full app only when asked.
 - **Mobile UI:** automated `flutter test` / integration tests first; a device/simulator check only for AC that needs it.
-- **Non-UI:** tests, typecheck/lint when contracts change, real API calls including error paths named in the AC.
+- **Non-UI:** tests, lint/typecheck from `docs/how-to-run.md`, real API calls including error paths named in the AC.
 - If a tool (browser, simulator) is unavailable, report what you verified and what you could not.
 
 **Loop gate:** max **3 rounds** per task (user can override for one issue: *max 2 rounds for #12*). Each round needs a new hypothesis. Stop early if all AC pass, the same failure happens twice, a blocker appears, or the remaining gap is taste — the human decides.
@@ -139,6 +163,7 @@ Update or uninstall by re-running the kit, not by hand-editing kit files. See `d
 
 ## Related
 
+- `docs/skills/engineering-standards.md` — code quality, structure, tests, self-review
 - `docs/project-guidelines.md` — your app-specific rules (never overwritten)
 - `docs/how-to-run.md` — dev URL, emulator, test commands
 - `docs/kit.md` — update / uninstall

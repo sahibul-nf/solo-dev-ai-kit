@@ -9,7 +9,7 @@
 set -euo pipefail
 
 KIT_DIR="$(cd "$(dirname "$0")" && pwd)"
-KIT_VERSION=14
+KIT_VERSION=15
 
 TARGET=""
 GH_REPO=""
@@ -343,11 +343,7 @@ seed_project_guidelines() {
     return 0
   fi
   mkdir -p "$TARGET/docs"
-  cat >"$dest" <<'EOF'
-# Project guidelines
-
-App-specific rules for AI agents: architecture, conventions, business logic, do-not-touch areas. `AGENTS.md` points here and kit updates never overwrite this file.
-EOF
+  cp "$KIT_DIR/templates/docs/project-guidelines.md" "$dest"
 }
 
 $DRY_RUN && echo "→ DRY RUN — nothing will be written"
@@ -391,6 +387,7 @@ kit_render "$KIT_DIR/templates/docs/kit.md.tpl" "docs/kit.md"
 kit_render "$KIT_DIR/templates/docs/troubleshooting.md.tpl" "docs/troubleshooting.md"
 kit_copy "$KIT_DIR/templates/docs/issue-body.example.md" "docs/issue-body.example.md"
 kit_copy "$KIT_DIR/templates/docs/close-comment.example.md" "docs/close-comment.example.md"
+kit_copy "$KIT_DIR/templates/docs/skills/engineering-standards.md" "docs/skills/engineering-standards.md"
 
 if [[ -f "$TARGET/docs/how-to-run.md" && "$FORCE" != true ]]; then
   echo "  keep (exists): docs/how-to-run.md — use --force to overwrite"

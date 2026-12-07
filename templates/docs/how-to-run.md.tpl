@@ -10,6 +10,8 @@ AI agents read this before UI verification. **Replace every `TBD`.** Delete sect
 |------|-------|
 | **Test command** | `{{CI_TEST_COMMAND}}` |
 | **Focused test example** | `TBD — e.g. npm test -- src/auth.test.ts` / `flutter test test/widgets/header_test.dart` |
+| **Lint command** | `TBD — e.g. npm run lint` / `flutter analyze` |
+| **Typecheck command** | `TBD — e.g. npm run typecheck` / `dart analyze` |
 
 ## Web app
 

@@ -18,6 +18,22 @@ App projects also get a separate `CHANGELOG.md` (from the kit template) for **yo
 
 ### Fixed
 
+## [15] — 2026-12-08
+
+**Engineering standards.** The kit now enforces code quality, not just workflow: AI-written code must be structured, testable, and reviewed before a PR.
+
+### Added
+
+- `docs/skills/engineering-standards.md` — definition of done, design gate, layer/structure rules, concrete budgets (function ~40 lines, nesting ≤3, ≤4 params, complexity ≤10), naming/API, error handling, testability, refactoring discipline, spaghetti signals, self-review checklist, good/bad examples, and stop-and-ask triggers.
+- richer `docs/project-guidelines.md` seed — architecture contract table, conventions, testing, domain rules, and never-touch areas. Agents must ask when a section is empty instead of inventing architecture.
+- **Lint command** and **Typecheck command** rows in `docs/how-to-run.md` so quality gates can be verified.
+
+### Changed
+
+- `AGENTS.md` gains an **Engineering standards (non-negotiable)** section, a design-first step and explicit tests/self-review in Phase 2, and a stricter self-verify definition of done (tests + lint/typecheck + minimal diff).
+- Self-verify for non-UI work now always runs lint/typecheck, not only when contracts change.
+- `bootstrap.sh` installs the new skill and seeds the richer guidelines template.
+
 ## [14] — 2026-12-07
 
 **Markdown-first rewrite.** The kit now ships rules and docs only; workflow scripts were removed because GitHub Projects already syncs the board natively and AI agents only need `AGENTS.md` + rules.

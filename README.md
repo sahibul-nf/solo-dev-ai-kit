@@ -10,6 +10,7 @@ AI agents already read `AGENTS.md`, rules, and skills. That is the whole product
 
 - **`AGENTS.md`** — canonical workflow (one file, no duplication)
 - **thin platform stubs** — Cursor rule, Antigravity rule, `CLAUDE.md`, `GEMINI.md`
+- **`docs/skills/engineering-standards.md`** — design gate, structure rules, budgets, testability, self-review checklist
 - **a few short docs** — project guidelines, how-to-run, kit maintenance, troubleshooting
 
 There are **no workflow scripts**. Board status is kept in sync by **GitHub Projects' native workflows** (auto-add, item closed → Done, PR merged → Done). No `gh-*` scripts, no labels-as-authorization, no board automation code. The only shell is the installer and uninstaller.
@@ -65,12 +66,14 @@ Prerequisites: `bash`, `git`, `python3` (for template rendering). `gh` is option
 your-project/
 ├── AGENTS.md                     # Canonical workflow
 ├── docs/
-│   ├── project-guidelines.md     # Your app rules — never overwritten
-│   ├── how-to-run.md             # Replace TBD — dev URL / emulator / tests
+│   ├── project-guidelines.md     # Your app rules + architecture contract — never overwritten
+│   ├── how-to-run.md             # Replace TBD — dev URL / emulator / tests / lint
 │   ├── kit.md                    # Update / uninstall
 │   ├── troubleshooting.md
 │   ├── issue-body.example.md
-│   └── close-comment.example.md
+│   ├── close-comment.example.md
+│   └── skills/
+│       └── engineering-standards.md   # Code quality gate the agent reads before coding
 ├── .cursor/rules/workflow.mdc    # if cursor
 ├── .agents/rules/workflow.md     # if antigravity
 ├── CLAUDE.md                     # if claude (stub)
@@ -94,6 +97,16 @@ triage → card in Backlog → (human) Ready → implement + self-verify → PR 
 **Authorization:** human-owned card status (**Ready**) or an explicit `Implement #N` in chat. Labels are metadata only.
 
 **Board automation** (one-time, in GitHub UI): Project → Settings → Workflows → enable *Auto-add to project*, *Item closed → Done*, *Pull request merged → Done*.
+
+## Code quality — three gates
+
+Workflow alone does not prevent spaghetti. `docs/skills/engineering-standards.md` adds three sequential gates the agent must pass on every code change:
+
+1. **Design gate** (before code) — for >1 file or new behavior, write responsibilities, interface, failure modes, and a test plan. Missing layer contract → ask, do not invent.
+2. **Structure + budgets** (while coding) — one-way dependencies, business logic in services not UI, injected dependencies, function ~40 lines, nesting ≤3, ≤4 params, complexity ≤10, file ~300 lines, no dead/duplicated logic.
+3. **Self-review + tests** (before PR) — checklist, happy path + error paths, regression test for every bug fix, lint/typecheck clean, minimal diff.
+
+The layer contract is filled once in `docs/project-guidelines.md` (never overwritten on update). Lint/typecheck commands live in `docs/how-to-run.md`.
 
 ## Update
 
